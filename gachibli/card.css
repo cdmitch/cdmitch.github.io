@@ -1,0 +1,180 @@
+/* Card frame: one layout for every card. Size it with --w (card width).
+   Shared by the preview page now, and the overlay and website later. */
+
+.card {
+  --w: 250px;
+  --trim: calc(var(--w) * 0.03);
+  --radius: calc(var(--w) * 0.055);
+  --accent: #4b5563;
+  --accent-dark: #111827;
+  width: var(--w);
+  aspect-ratio: 5 / 7;
+  position: relative;
+  box-sizing: border-box;
+  padding: var(--trim);
+  border-radius: var(--radius);
+  background: var(--trim-bg);
+  box-shadow: 0 calc(var(--w) * 0.02) calc(var(--w) * 0.06) rgba(0, 0, 0, 0.45);
+  font-family: "Segoe UI", system-ui, sans-serif;
+  color: #fff;
+  user-select: none;
+}
+
+/* Tier trim: bronze / silver / gold. */
+.card.tier-3 { --trim-bg: linear-gradient(135deg, #7a4a24, #d29a62 30%, #8b5a2b 55%, #e0b07a 80%, #6e3f1c); --star: #e7b07a; }
+.card.tier-4 { --trim-bg: linear-gradient(135deg, #6b7280, #e5e7eb 30%, #9ca3af 55%, #f3f4f6 80%, #4b5563); --star: #e5e7eb; }
+.card.tier-5 {
+  --trim-bg: linear-gradient(135deg, #8a6a12, #f6dd7a 30%, #b8901f 55%, #fff1a8 80%, #7a5c0e);
+  --star: #ffd75e;
+  box-shadow: 0 0 calc(var(--w) * 0.05) rgba(255, 210, 90, 0.55), 0 calc(var(--w) * 0.02) calc(var(--w) * 0.06) rgba(0, 0, 0, 0.45);
+}
+.card.tier-none { --trim-bg: repeating-linear-gradient(45deg, #444 0 8px, #666 8px 16px); --star: #aaa; }
+
+/* Game accent colours (background behind cut-out art, game label). */
+.card.game-ffxiv  { --accent: #3b5bdb; --accent-dark: #10173a; }
+.card.game-e33    { --accent: #9b2c2c; --accent-dark: #1c0b0b; }
+.card.game-re     { --accent: #4d6b3c; --accent-dark: #0d140a; }
+.card.game-nier   { --accent: #8a8577; --accent-dark: #1a1916; }
+.card.game-ff7    { --accent: #1f8a70; --accent-dark: #071c17; }
+.card.game-nikki  { --accent: #d6649b; --accent-dark: #2a0f1d; }
+.card.game-ghibli { --accent: #4f9d69; --accent-dark: #0f2016; }
+
+.card-inner {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: calc(var(--radius) - var(--trim) * 0.6);
+  background: radial-gradient(ellipse at 50% 38%, var(--accent) 0%, var(--accent-dark) 78%);
+}
+
+/* Blurred copy of the art behind "contain" art that has its own background. */
+.card-backdrop {
+  position: absolute;
+  inset: -10%;
+  width: 120%;
+  height: 120%;
+  object-fit: cover;
+  filter: blur(calc(var(--w) * 0.05)) brightness(0.7) saturate(1.2);
+}
+
+.card-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  /* object-fit, object-position, transform set per card by card.js */
+}
+
+.card-banner {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  padding: calc(var(--w) * 0.14) calc(var(--w) * 0.06) calc(var(--w) * 0.05);
+  background: linear-gradient(to bottom, transparent, rgba(0, 0, 0, 0.55) 35%, rgba(0, 0, 0, 0.88));
+  text-shadow: 0 1px 3px rgba(0, 0, 0, 0.8);
+}
+.card-stars {
+  color: var(--star);
+  font-size: calc(var(--w) * 0.075);
+  letter-spacing: calc(var(--w) * 0.006);
+  line-height: 1;
+}
+.card-name {
+  font-size: calc(var(--w) * 0.088);
+  font-weight: 700;
+  line-height: 1.1;
+  margin-top: calc(var(--w) * 0.015);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.card-game {
+  font-size: calc(var(--w) * 0.046);
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  opacity: 0.8;
+  margin-top: calc(var(--w) * 0.01);
+}
+
+/* ---- Foils (overlay layer on top of the art, under the banner text) ---- */
+.card-foil {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: none;
+}
+.foil-holo .card-foil,
+.foil-etched .card-foil,
+.foil-prismatic .card-foil { display: block; }
+
+.foil-holo .card-foil {
+  background: linear-gradient(115deg,
+    transparent 25%, rgba(255, 0, 170, 0.55) 38%, rgba(255, 230, 0, 0.55) 46%,
+    rgba(0, 255, 200, 0.55) 54%, rgba(0, 140, 255, 0.55) 62%, transparent 75%);
+  background-size: 250% 250%;
+  mix-blend-mode: color-dodge;
+  opacity: 0.55;
+  animation: foil-sweep 5s linear infinite;
+}
+
+.foil-etched .card-foil {
+  background:
+    radial-gradient(circle at 20% 30%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 70% 15%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 85% 60%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+    radial-gradient(circle at 35% 75%, rgba(255, 255, 255, 0.9) 0 1.5px, transparent 2.5px),
+    repeating-linear-gradient(45deg, rgba(255, 255, 255, 0.10) 0 2px, transparent 2px 5px),
+    linear-gradient(120deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 100% 100%, auto, 300% 300%;
+  mix-blend-mode: overlay;
+  animation: foil-sweep-last 4s ease-in-out infinite, sparkle 2.2s ease-in-out infinite;
+}
+
+.foil-prismatic .card-foil {
+  background:
+    conic-gradient(from 0deg at 50% 50%,
+      #ff0080, #ff8c00, #ffe600, #00ff88, #00c8ff, #8a2be2, #ff0080);
+  mix-blend-mode: color-dodge;
+  opacity: 0.45;
+  animation: prism-spin 6s linear infinite;
+  filter: blur(calc(var(--w) * 0.02));
+  inset: -40%;
+}
+.foil-prismatic .card-inner::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.6) 50%, transparent 70%);
+  background-size: 300% 300%;
+  mix-blend-mode: soft-light;
+  animation: foil-sweep 3s linear infinite;
+}
+
+@keyframes foil-sweep { from { background-position: 100% 100%; } to { background-position: 0% 0%; } }
+@keyframes foil-sweep-last {
+  0%, 100% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 100% 100%; }
+  50% { background-position: 0 0, 0 0, 0 0, 0 0, 0 0, 0% 0%; }
+}
+@keyframes sparkle { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+@keyframes prism-spin { to { transform: rotate(360deg); } }
+
+/* Foil label chip, top right. */
+.card-foil-tag {
+  position: absolute;
+  top: calc(var(--w) * 0.04);
+  right: calc(var(--w) * 0.04);
+  padding: calc(var(--w) * 0.012) calc(var(--w) * 0.035);
+  border-radius: 999px;
+  font-size: calc(var(--w) * 0.042);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(0, 0, 0, 0.55);
+  display: none;
+}
+.foil-holo .card-foil-tag,
+.foil-etched .card-foil-tag,
+.foil-prismatic .card-foil-tag { display: block; }

@@ -1,0 +1,124 @@
+/* Gachibli website. Warm night colours to match the Feed Calcifer overlay. */
+:root {
+  --bg: #15121f;
+  --bg2: #1f1a2e;
+  --panel: #262036;
+  --line: #3a3150;
+  --text: #f5ead8;
+  --muted: #b3a6c4;
+  --fire: #ff9a1f;
+  --fire2: #ffcf6b;
+  --gold: #ffd75e;
+}
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body {
+  margin: 0;
+  min-height: 100vh;
+  color: var(--text);
+  font: 15px/1.5 "Segoe UI", system-ui, sans-serif;
+  background:
+    radial-gradient(ellipse 70% 40% at 50% 0%, rgba(255, 140, 40, 0.14), transparent 70%),
+    linear-gradient(180deg, var(--bg2), var(--bg) 420px);
+}
+a { color: var(--fire2); }
+.muted { color: var(--muted); font-weight: 400; }
+
+/* ---- Header ---- */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 18px 20px 8px;
+}
+.brand { display: flex; align-items: center; gap: 12px; color: inherit; text-decoration: none; }
+.logo { width: 58px; height: auto; filter: drop-shadow(0 0 12px rgba(255, 140, 30, 0.6)); }
+.title { display: block; font-size: 30px; font-weight: 900; letter-spacing: 0.04em; color: var(--fire2); text-shadow: 0 0 18px rgba(255, 150, 40, 0.45); }
+.subtitle { display: block; color: var(--muted); font-size: 13px; }
+#find { display: flex; gap: 6px; }
+#find input {
+  width: 240px;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+}
+#find button, nav a {
+  padding: 8px 14px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--panel);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-decoration: none;
+}
+#find button:hover, nav a:hover { border-color: var(--fire); }
+
+nav { display: flex; gap: 8px; flex-wrap: wrap; max-width: 1200px; margin: 0 auto; padding: 8px 20px 4px; }
+nav a.active { background: linear-gradient(135deg, #b8521a, var(--fire)); border-color: var(--fire); color: #1b0f05; }
+
+/* ---- Main ---- */
+main { max-width: 1200px; margin: 0 auto; padding: 8px 20px 40px; }
+h2 { margin: 22px 0 12px; font-size: 22px; }
+h3 { margin: 18px 0 10px; font-size: 17px; }
+h3.game { padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.loading, .empty { color: var(--muted); }
+
+/* Leaderboard */
+.fame {
+  margin-bottom: 18px;
+  padding: 12px 18px;
+  border: 1px solid #7a6420;
+  border-radius: 12px;
+  background: linear-gradient(135deg, rgba(255, 215, 94, 0.12), rgba(255, 154, 31, 0.06));
+}
+.fame h3 { margin-top: 4px; color: var(--gold); }
+.fame ol { margin: 0; padding-left: 22px; }
+.boards { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+.board { padding: 6px 16px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.board table { width: 100%; border-collapse: collapse; }
+.board td { padding: 5px 4px; border-top: 1px solid var(--line); }
+.board td.rank { width: 2.2em; color: var(--muted); }
+.board td.num { text-align: right; white-space: nowrap; color: var(--fire2); font-weight: 600; }
+
+/* Card grids */
+.grid { display: flex; flex-wrap: wrap; gap: 14px; }
+.tile { display: flex; flex-direction: column; align-items: center; gap: 6px; }
+.tile-caption { font-size: 12px; color: var(--muted); }
+.unowned .card { filter: grayscale(1) brightness(0.55); }
+.unowned .card-art, .unowned .card-backdrop { filter: brightness(0) opacity(0.55); }
+.badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; max-width: 170px; }
+.badge { padding: 1px 7px; border-radius: 10px; font-size: 11px; font-weight: 700; background: var(--line); }
+.badge.count { background: #4b3d6b; }
+.badge.foil-holo { background: #1f5f6b; color: #b6fbff; }
+.badge.foil-etched { background: #55565c; color: #fff; }
+.badge.foil-prismatic { background: linear-gradient(90deg, #a83d74, #b8862a, #2f8a5b, #2f6fa8); color: #fff; }
+
+/* Binder */
+.binder-head { padding: 4px 18px 10px; border: 1px solid var(--line); border-radius: 12px; background: var(--panel); }
+.binder-head h2 { margin-top: 12px; }
+.complete { color: var(--gold); font-weight: 700; }
+.progress { max-width: 520px; margin: 10px 0; }
+.progress-label { display: flex; justify-content: space-between; font-size: 13px; color: var(--muted); }
+.bar { height: 10px; border-radius: 5px; background: var(--bg); overflow: hidden; }
+.fill { height: 100%; border-radius: 5px; background: linear-gradient(90deg, #b8521a, var(--fire)); }
+.progress.gold .fill { background: linear-gradient(90deg, #c99a1e, var(--gold)); }
+
+.how { max-width: 760px; }
+
+footer { max-width: 1200px; margin: 0 auto; padding: 18px 20px 30px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--line); }
+footer p { margin: 4px 0; }
+
+@media (max-width: 560px) {
+  #find input { width: 100%; }
+  #find { width: 100%; }
+  .title { font-size: 24px; }
+}

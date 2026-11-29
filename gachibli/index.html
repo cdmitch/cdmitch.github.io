@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Gachibli</title>
+  <meta name="description" content="Gachibli: the Feed Calcifer card collection. Binders, cards and leaderboard.">
+  <link rel="icon" href="calcifer.webp">
+  <link rel="stylesheet" href="card.css">
+  <link rel="stylesheet" href="site.css">
+</head>
+<body>
+  <!-- Published by the Gachibli bot (github.com/cdmitch/Gachibli, site/).
+       data/cards.json and data/collections.json are written by the bot; don't edit them here. -->
+  <header>
+    <a class="brand" href="./">
+      <img src="calcifer.webp" alt="" class="logo">
+      <span>
+        <span class="title">Gachibli</span>
+        <span class="subtitle" id="subtitle">Feed Calcifer, collect the cards</span>
+      </span>
+    </a>
+    <form id="find" autocomplete="off">
+      <input id="find-name" type="search" placeholder="Find a binder: Twitch name" aria-label="Twitch name" list="viewer-names">
+      <datalist id="viewer-names"></datalist>
+      <button type="submit">Open</button>
+    </form>
+  </header>
+
+  <nav>
+    <a href="./" data-view="leaderboard">Leaderboard</a>
+    <a href="./#cards" data-view="cards">All cards</a>
+    <a href="./#how" data-view="how">How to play</a>
+  </nav>
+
+  <main id="main" aria-live="polite">
+    <p class="loading">Loading…</p>
+  </main>
+
+  <footer>
+    <p id="updated"></p>
+    <p>Characters and art © their respective owners. A fan-made stream game, not affiliated with any of them.</p>
+  </footer>
+
+  <script src="card.js"></script>
+  <script src="site.js"></script>
+</body>
+</html>
